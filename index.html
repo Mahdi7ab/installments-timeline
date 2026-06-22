@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تایم‌لاین عمودی اقساط</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <div class="tabs-header">
+            <button class="tab-btn active" data-target="manageTab">مدیریت اقساط</button>
+            <button class="tab-btn" data-target="timelineTab">مشاهده تایم‌لاین</button>
+        </div>
+
+        <div id="manageTab" class="tab-content active">
+            <div class="card form-card">
+                <h2 id="formTitle">ثبت قسط جدید</h2>
+                <form id="loanForm">
+                    <div class="form-group">
+                        <label for="loanName">عنوان قسط</label>
+                        <input type="text" id="loanName" placeholder="مثلاً: وام ماشین" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loanAmount">مبلغ قسط (تومان)</label>
+                        <input type="number" id="loanAmount" placeholder="مثلاً: ۵۰۰۰۰۰۰" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="endMonth">ماه پایان</label>
+                            <select id="endMonth" required>
+                                <option value="1">فروردین</option>
+                                <option value="2">اردیبهشت</option>
+                                <option value="3">خرداد</option>
+                                <option value="4">تیر</option>
+                                <option value="5">مرداد</option>
+                                <option value="6">شهریور</option>
+                                <option value="7">مهر</option>
+                                <option value="8">آبان</option>
+                                <option value="9">آذر</option>
+                                <option value="10">دی</option>
+                                <option value="11">بهمن</option>
+                                <option value="12">اسفند</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="endYear">سال پایان</label>
+                            <input type="number" id="endYear" placeholder="سال (مثال: 1404)" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn">ثبت قسط</button>
+                        <button type="button" id="cancelEditBtn" class="btn-cancel hidden">لغو ویرایش</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="header-with-actions">
+                    <h2>لیست اقساط فعال</h2>
+                    <div class="file-actions">
+                        <button id="exportBtn" class="btn-sm btn-export">خروجی گرفتن</button>
+                        <button id="importBtn" class="btn-sm btn-import">ورودی فایل</button>
+                        <input type="file" id="importFile" accept=".json" class="hidden">
+                    </div>
+                </div>
+                <div id="loanList">
+                    <div class="empty-state">هنوز قسطی ثبت نشده است.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="timelineTab" class="tab-content">
+            <div class="timeline-container">
+                <div class="card timeline-title-card">
+                    <h2>تایم‌لاین اقساط</h2>
+                </div>
+                <div id="timelineGrid" class="timeline-grid">
+                    <div class="empty-state">هنوز قسطی ثبت نشده است.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,342 @@
+/* ایمپورت فونت وزیرمتن از گوگل فونت */
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap");
+
+:root {
+  --primary: #3b82f6;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --timeline-color: #3b82f6;
+}
+
+body {
+  /* اعمال فونت وزیرمتن به کل صفحه */
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+  margin: 0;
+  padding: 20px;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* --- استایل تب‌ها --- */
+.tabs-header {
+  display: flex;
+  gap: 10px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1.1em;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  font-family: inherit;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  width: auto;
+}
+
+.tab-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.tab-btn.active {
+  color: var(--primary);
+  background-color: #eff6ff;
+  border-bottom: 3px solid var(--primary);
+}
+
+.tab-content {
+  display: none; /* مخفی کردن تب‌ها در حالت پیش‌فرض */
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.tab-content.active {
+  display: flex; /* نمایش تبی که فعال است */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ------------------ */
+
+.card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.header-with-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.header-with-actions h2 {
+  margin-bottom: 0;
+}
+.file-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+.form-row .form-group {
+  flex: 1;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+button[type="submit"],
+.btn-cancel {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+button[type="submit"]:hover {
+  background-color: #2563eb;
+}
+
+.loan-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.loan-item-info {
+  font-size: 0.95em;
+}
+.loan-item-info strong {
+  color: var(--primary);
+}
+.action-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sm {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 0.85em;
+}
+.btn-edit {
+  background-color: #f59e0b;
+  color: white;
+  border-radius: 4px;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn-edit:hover {
+  background-color: #d97706;
+}
+.btn-delete {
+  background-color: #ef4444;
+  color: white;
+  border-radius: 4px;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn-delete:hover {
+  background-color: #dc2626;
+}
+.btn-cancel {
+  background-color: #94a3b8;
+}
+.btn-cancel:hover {
+  background-color: #64748b;
+}
+
+.btn-export {
+  background-color: #10b981;
+  color: white;
+  border-radius: 4px;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn-export:hover {
+  background-color: #059669;
+}
+.btn-import {
+  background-color: #8b5cf6;
+  color: white;
+  border-radius: 4px;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn-import:hover {
+  background-color: #7c3aed;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* استایل‌های تایم‌لاین */
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.timeline-title-card h2 {
+  text-align: center;
+  margin: 0;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: 200px repeat(auto-fill, minmax(45px, 1fr));
+  gap: 10px;
+  position: relative;
+  border-right: 2px solid #ccc;
+  padding-right: 10px;
+  overflow-x: auto;
+}
+
+.timeline-axis-label {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 15px;
+  position: relative;
+  height: 60px;
+  font-size: 0.9em;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.timeline-axis-label .month-name {
+  font-weight: bold;
+  margin-left: 5px;
+}
+.timeline-axis-label .total-amount {
+  color: #10b981;
+  font-weight: bold;
+}
+
+.timeline-axis-label::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ccc;
+}
+
+.loan-block {
+  position: relative;
+  border: 2px solid var(--timeline-color);
+  background-color: #eff6ff;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.loan-block-content {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8em;
+  color: #1e293b;
+  white-space: nowrap;
+  padding: 10px 0;
+}
+
+.loan-block-name {
+  font-weight: bold;
+}
+.loan-block-amount {
+  color: #475569;
+  font-size: 0.9em;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 20px;
+  width: 100%;
+}
